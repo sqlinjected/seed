@@ -26,6 +26,8 @@ async def ping(interaction: discord.Interaction):
 
 
 @tree.command(name="backup", description="save this server's roles and channels")
+@app_commands.default_permissions(manage_guild=True)
+@app_commands.checks.has_permissions(manage_guild=True)
 async def backup(interaction: discord.Interaction):
     guild = interaction.guild
     if guild is None:
@@ -67,6 +69,14 @@ async def backup(interaction: discord.Interaction):
         f"saved {len(data['roles'])} roles, {len(data['channels'])} channels",
         file=discord.File(path),
     )
+
+
+@backup.error
+async def backup_error(interaction: discord.Interaction, error: app_commands.AppCommandError):
+    if isinstance(error, app_commands.MissingPermissions):
+        await interaction.response.send_message("you need Manage Server to use this", ephemeral=True)
+    else:
+        raise error
 
 
 if not TOKEN:
