@@ -1,5 +1,6 @@
 import json
 import os
+from datetime import datetime
 
 import discord
 from discord import app_commands
@@ -61,7 +62,8 @@ async def backup(interaction: discord.Interaction):
         })
 
     os.makedirs("backups", exist_ok=True)
-    path = f"backups/{guild.id}.json"
+    stamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+    path = f"backups/{guild.id}_{stamp}.json"
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
 
