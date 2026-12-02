@@ -81,6 +81,34 @@ async def backup_error(interaction: discord.Interaction, error: app_commands.App
         raise error
 
 
+@tree.command(name="backups", description="list this server's saved backups")
+@app_commands.default_permissions(manage_guild=True)
+@app_commands.checks.has_permissions(manage_guild=True)
+async def backups(interaction: discord.Interaction):
+    guild = interaction.guild
+    if guild is None:
+        await interaction.response.send_message("use this in a server")
+        return
+
+    files = []
+    if os.path.isdir("backups"):
+        files = sorted(f for f in os.listdir("backups") if f.startswith(str(guild.id)))
+
+    if not files:
+        await interaction.response.send_message("no backups yet, run /backup first", ephemeral=True)
+        return
+
+    await interaction.response.send_message("\n".join(files[-20:]), ephemeral=True)
+
+
+@backups.error
+async def backups_error(interaction: discord.Interaction, error: app_commands.AppCommandError):
+    if isinstance(error, app_commands.MissingPermissions):
+        await interaction.response.send_message("you need Manage Server to use this", ephemeral=True)
+    else:
+        raise error
+
+
 if not TOKEN:
     print("no DISCORD_TOKEN in .env")
 else:
