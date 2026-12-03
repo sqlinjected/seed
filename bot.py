@@ -59,6 +59,9 @@ async def backup(interaction: discord.Interaction):
             "type": str(ch.type),
             "category": ch.category.name if ch.category else None,
             "position": ch.position,
+            "topic": getattr(ch, "topic", None),
+            "slowmode": getattr(ch, "slowmode_delay", 0),
+            "nsfw": getattr(ch, "nsfw", False),
         })
 
     os.makedirs("backups", exist_ok=True)
