@@ -2,7 +2,7 @@
 
 
 
-Multipurpose Discord bot that saves your server's layout so you can grow it back if it gets nuked.
+Seed is a multipurpose Discord bot that saves your server's layout so you can grow it back if it gets nuked.
 
 
 
